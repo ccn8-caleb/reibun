@@ -7,6 +7,14 @@ deploy also carries a build id (commit hash), shown next to the version in the a
 **Numbering (from 0.2.0):** every release bumps the patch number (0.2.1, 0.2.2, …,
 0.2.15 is fine). The minor number only moves for a milestone called out on purpose.
 
+## [0.2.8] — 2026-11-28 — New emblem
+
+### Changed
+- **New emblem,** part of a shared look across the concatn8 language tools: 例 on a
+  study card with a gold bookmark ribbon, on a sky-blue tile. `icon.svg` is the detailed
+  version (app icons); the new `favicon.svg` is a simplified cut for the browser tab and
+  the header badge, where small sizes need thicker lines. PNG icons regenerated.
+
 ## [0.2.7] — 2026-11-27 — Reading questions in English
 
 ### Fixed
