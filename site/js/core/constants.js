@@ -15,5 +15,3 @@ export const STORAGE_KEYS = {
 
 export const SCHEMA_VERSION = 1;
 
-// Sister apps shown in the header's family links.
-export const FAMILY = [{ id: 'kanji-nexus', ja: '漢字ネクサス', en: 'Kanji Nexus', url: 'https://kanjinexus.concatn8.com/' }];
