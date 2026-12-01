@@ -16,6 +16,11 @@ Nothing changes on screen: Reibun is the first app built on the shared concatn8 
   now come from concatn8-modules 0.1.0 (`site/js/c8/`), the same code every concatn8 app
   will share. Your language and theme choices carry over as they are.
 
+### Build
+
+- Deploys are stamped by `bh static stamp` from build-helpers 0.1.2 instead of this
+  repository's own `tools/stamp-deploy.sh`, which is gone. The deployed files are the same.
+
 ## [0.2.9] — 2026-11-29 — concatn8 app picker
 
 ### Added
