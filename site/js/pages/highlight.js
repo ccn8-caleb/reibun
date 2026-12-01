@@ -12,9 +12,9 @@
 // The passage, marks and answers are kept in localStorage (one passage at a time).
 
 import { initPage } from '../core/hub.js';
-import { t, tr, onPrefsChange } from '../core/prefs.js';
-import { icon, hydrateIcons } from '../core/icons.js';
-import { escapeHtml as esc } from '../core/util.js';
+import { t, tr, onPrefsChange } from '../c8/web-core/prefs.js';
+import { icon, hydrateIcons } from '../c8/web-core/icons.js';
+import { escapeHtml as esc } from '../c8/web-core/util.js';
 import { STORAGE_KEYS } from '../core/constants.js';
 import { BUILD } from '../core/version.js';
 import { analyze, onTokenizerState, preloadTokenizer, tokenizerState } from '../engine/tokenizer.js';

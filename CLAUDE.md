@@ -1,9 +1,18 @@
 # Reibun — notes for agents
 
 Static, no-build app (vanilla ES modules in `site/`), sister to `../kanji-nexus`.
-`site/js/core/` and `site/css/base.css` were copied from Kanji Nexus: when changing
-shared pieces (hub, prefs, ui, icons, dict, sw.js, stamp-deploy.sh), check whether
-the same change belongs in Kanji Nexus too.
+`site/js/c8/` is a copy of a ccn8-caleb/concatn8-modules release (web-core: util, pwa,
+prefs, ui, icons). **Never edit it here**: change the module there, release it, and copy
+it in with that repository's `tools/vendor.sh site/js/c8`; CI fails on an edited copy
+(`tools/check-copy.sh`). `site/js/c8/config.js` is Reibun's own settings for them.
+The rest of `site/js/core/` and `site/css/base.css` were copied from Kanji Nexus: when
+changing shared pieces (hub, dict, sw.js), check whether the same
+change belongs in Kanji Nexus too.
+
+Also follow the AI build rules in the private repository `ccn8-caleb/org-philosophy`
+(`ai-build-rules.md`); its `docs/project-conventions.md` holds the branch, version and
+changelog conventions this repository shares with the other concatn8 projects. If this
+session can't read that repository, say so before starting.
 
 - Engine (`site/js/engine/`) is pure and tested under Node with the real tokenizer:
   `go run ./tools/reibun kuromoji fetch` once, then `node --test tests/*.test.mjs`.
@@ -20,6 +29,9 @@ the same change belongs in Kanji Nexus too.
   `tools/bank/build.mjs` is Node because it needs the JS matcher; `reibun tatoeba build`
   runs it. Rebuild the bank (site/data/bank) after matcher changes if the bank test fails.
 - `site/js/vendor/kuromoji.js` is vendored with one patch marked `[reibun patch]`.
+- Deploy: CI stamps the site with `bh static stamp` and checks the changelog with
+  `bh static version-check` (ccn8-caleb/build-helpers; `BH_VERSION` in the workflow pins
+  the release). To try a stamp locally, run it on a copy of `site/`, never the working tree.
 - Versioning: patch bump per release (0.2.1, 0.2.2, …) in `site/js/core/version.js`
   plus a `## [x.y.z]` entry in CHANGELOG.md (CI enforces). Minor bumps only when the
   user calls a milestone.
