@@ -5,12 +5,12 @@
 // engine/star.js. Ten per round; misses can be retried.
 
 import { initPage } from '../core/hub.js';
-import { t, tr, onPrefsChange } from '../core/prefs.js';
-import { icon, hydrateIcons } from '../core/icons.js';
-import { escapeHtml as esc } from '../core/util.js';
+import { t, tr, onPrefsChange } from '../c8/web-core/prefs.js';
+import { icon, hydrateIcons } from '../c8/web-core/icons.js';
+import { escapeHtml as esc } from '../c8/web-core/util.js';
 import { STORAGE_KEYS } from '../core/constants.js';
 import { BUILD } from '../core/version.js';
-import { isTyping } from '../core/ui.js';
+import { isTyping } from '../c8/web-core/ui.js';
 import { analyze, onTokenizerState, preloadTokenizer } from '../engine/tokenizer.js';
 import { PATTERNS, PATTERN_BY_ID, LEVELS } from '../engine/patterns.js';
 import { splitSentences } from '../engine/tokens.js';
