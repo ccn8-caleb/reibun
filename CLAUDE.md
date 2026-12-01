@@ -3,7 +3,8 @@
 Static, no-build app (vanilla ES modules in `site/`), sister to `../kanji-nexus`.
 `site/js/c8/` is a copy of a ccn8-caleb/concatn8-modules release (web-core: util, pwa,
 prefs, ui, icons; theme: the shared CSS and font; japanese: Reibun uses its dict; shell: the page shell `hub.js`; sw: the service
-worker core). **Never edit it here**: change the module there, release it, and copy
+worker core; breakdown: the display, threads, logic chart, Grammar and Library pages and
+saved sentences, with the engine registered in `site/js/engine/c8.js`). **Never edit it here**: change the module there, release it, and copy
 it in with that repository's `tools/vendor.sh site/js/c8`; CI fails on an edited copy
 (`tools/check-copy.sh`). `site/js/c8/config.js` is Reibun's own settings for them (including the nav's pages and
 the credits under the version), and

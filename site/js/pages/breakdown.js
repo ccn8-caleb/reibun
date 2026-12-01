@@ -17,7 +17,7 @@ import { KINDS, POS_GROUPS } from '../engine/tokens.js';
 import { CONNECTORS } from '../engine/roles.js';
 import { CLASSES, FORMS, summarize } from '../engine/conjugation.js';
 import { PATTERN_BY_ID, LOGIC_BY_ID } from '../engine/patterns.js';
-import { paragraphChart } from '../engine/discourse.js';
+import { paragraphChart } from '../c8/breakdown/discourse.js';
 import { sentenceLineHtml, skeletonHtml, threadsHtml, drawThreads, focusThreads, logicChartHtml, patternChipsHtml, highlightTokens, rubyHtml, posGroup, roleOf, levelBadge, logicBadge } from './render.js';
 
 const { store } = await initPage('breakdown');
