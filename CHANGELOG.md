@@ -7,6 +7,17 @@ deploy also carries a build id (commit hash), shown next to the version in the a
 **Numbering (from 0.2.0):** every release bumps the patch number (0.2.1, 0.2.2, …,
 0.2.15 is fine). The minor number only moves for a milestone called out on purpose.
 
+## [0.2.12] — 2026-12-01 — Shared Japanese text
+
+Nothing changes on screen. Breakdown's dictionary entries now use the shared Japanese text module.
+
+### Changed
+
+- `dict.js` (and the unused `kana.js` and `ime.js`) moved from `site/js/core/` to concatn8-modules 0.1.2's `japanese`
+  module, copied into `site/js/c8/japanese/`.
+- `site/js/c8/config.js` says where the dictionary shards are (`dict.url`, `site/dict/`)
+  and versions them with the build id (`dict.version`).
+
 ## [0.2.11] — 2026-12-01 — Family theme
 
 Reibun now has its own accent colour, sky blue (`#0369a1`), taken from its icon in the app picker: buttons, the active tab, links, focus rings and selections use it. A thin stripe in the icon's gradient runs under the header, and the page background has a faint sky blue tint. Everything else stays the same, and matches the other concatn8 apps.
