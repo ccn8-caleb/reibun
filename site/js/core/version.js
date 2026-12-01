@@ -6,7 +6,7 @@
 // BUILD / BUILD_DATE: stamped by `bh static stamp` (CI) at deploy time
 //   (commit hash and UTC date). They stay 'dev' / '' when running locally.
 
-export const APP_VERSION = '0.2.14';
+export const APP_VERSION = '0.2.15';
 export const BUILD = 'dev';
 export const BUILD_DATE = '';
 
