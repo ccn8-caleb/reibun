@@ -2,10 +2,12 @@
 
 Static, no-build app (vanilla ES modules in `site/`), sister to `../kanji-nexus`.
 `site/js/c8/` is a copy of a ccn8-caleb/concatn8-modules release (web-core: util, pwa,
-prefs, ui, icons). **Never edit it here**: change the module there, release it, and copy
+prefs, ui, icons; theme: the shared CSS and font). **Never edit it here**: change the module there, release it, and copy
 it in with that repository's `tools/vendor.sh site/js/c8`; CI fails on an edited copy
-(`tools/check-copy.sh`). `site/js/c8/config.js` is Reibun's own settings for them.
-The rest of `site/js/core/` and `site/css/base.css` were copied from Kanji Nexus: when
+(`tools/check-copy.sh`). `site/js/c8/config.js` is Reibun's own settings for them, and
+`site/css/brand.css` its colours in the family theme (accent and header stripe; see the
+theme reference in concatn8-modules). Reibun-only styles go in `site/css/app.css`.
+The rest of `site/js/core/` was copied from Kanji Nexus: when
 changing shared pieces (hub, dict, sw.js), check whether the same
 change belongs in Kanji Nexus too.
 
