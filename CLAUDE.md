@@ -5,6 +5,11 @@ Static, no-build app (vanilla ES modules in `site/`), sister to `../kanji-nexus`
 shared pieces (hub, prefs, ui, icons, dict, sw.js, stamp-deploy.sh), check whether
 the same change belongs in Kanji Nexus too.
 
+Also follow the AI build rules in the private repository `ccn8-caleb/org-philosophy`
+(`ai-build-rules.md`); its `docs/project-conventions.md` holds the branch, version and
+changelog conventions this repository shares with the other concatn8 projects. If this
+session can't read that repository, say so before starting.
+
 - Engine (`site/js/engine/`) is pure and tested under Node with the real tokenizer:
   `go run ./tools/reibun kuromoji fetch` once, then `node --test tests/*.test.mjs`.
   Every grammar pattern needs an `ex` sentence that matches it.
