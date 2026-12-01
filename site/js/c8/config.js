@@ -14,6 +14,9 @@ export default {
   serviceWorker: new URL('../../sw.js', import.meta.url),
   // japanese/dict.js: JMdict shards built at deploy (site/dict/), versioned per build.
   dict: { url: new URL('../../dict/', import.meta.url), version: BUILD },
+  // breakdown/: sentences are Japanese; saved sentences keep { ja, en } in the backup
+  // ("app": "reibun") and in reibun_library.
+  breakdown: { app: 'reibun', name: 'Reibun', lang: 'ja', fields: { text: 'ja', tr: 'en' } },
   // shell/hub.js: the header, tab bar, Data panel frame and version footer.
   shell: {
     name: 'Reibun',

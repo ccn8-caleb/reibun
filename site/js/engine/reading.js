@@ -8,7 +8,8 @@
 //   grade(question, { choice, evidence })  → { right, evidenceRight: true | false | null }
 
 import { LOGIC_BY_ID } from './patterns.js';
-import { paragraphChart } from './discourse.js';
+import './c8.js';
+import { paragraphChart } from '../c8/breakdown/discourse.js';
 import { rng, hash } from './star.js';
 
 // Sentences overlapping a quoted stretch of the passage (where the answer is written).

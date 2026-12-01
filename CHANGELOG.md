@@ -7,9 +7,9 @@ deploy also carries a build id (commit hash), shown next to the version in the a
 **Numbering (from 0.2.0):** every release bumps the patch number (0.2.1, 0.2.2, …,
 0.2.15 is fine). The minor number only moves for a milestone called out on purpose.
 
-## [0.2.12] — 2026-12-01 — Shared Japanese text and app shell
+## [0.2.12] — 2026-12-01 — Shared Japanese text, app shell and breakdown
 
-Nothing changes on screen. Breakdown's dictionary entries now use the shared Japanese text module, and the header, tab bar, Data panel and offline support use the shared app shell.
+Nothing changes on screen. Breakdown's dictionary entries now use the shared Japanese text module, the header, tab bar, Data panel and offline support use the shared app shell, and Breakdown's display, Grammar and Library use the shared breakdown module.
 
 ### Changed
 
@@ -25,6 +25,13 @@ Nothing changes on screen. Breakdown's dictionary entries now use the shared Jap
   names Reibun's caches. The tokenizer dictionary keeps its cache, so it isn't downloaded
   again.
 - The phone tab bar's label for screen readers said "Kanji Nexus"; it now says "Reibun".
+- Breakdown's display (sentence line, skeleton, chips, connection threads, logic chart),
+  the Grammar and Library pages, saved sentences and their styles now come from
+  concatn8-modules 0.1.5's `breakdown` module, shared with Avalon. `site/js/engine/c8.js`
+  registers Reibun's engine with it; `config.breakdown` keeps the library's `ja` and
+  `en` fields, so saved sentences and backups load as before. `engine/discourse.js`,
+  `engine/threads.js` and `core/store.js` are gone, and `css/app.css` keeps only the
+  JLPT level colours and Reibun's own sections.
 
 ## [0.2.11] — 2026-12-01 — Family theme
 
