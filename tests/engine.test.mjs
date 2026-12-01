@@ -6,8 +6,9 @@ import { analyzeText } from '../site/js/engine/analyze.js';
 import { readFileSync } from 'node:fs';
 import { PATTERNS, PATTERN_BY_ID, GROUPS, LEVELS, LOGIC_BY_ID, visiblePatterns } from '../site/js/engine/patterns.js';
 import { LOGIC_OF_PATTERN } from '../site/js/engine/grammar/logic.js';
-import { logicFlow, paragraphChart } from '../site/js/engine/discourse.js';
-import { threadEdges, arcDepths } from '../site/js/engine/threads.js';
+import '../site/js/engine/c8.js';
+import { logicFlow, paragraphChart } from '../site/js/c8/breakdown/discourse.js';
+import { threadEdges, arcDepths } from '../site/js/c8/breakdown/threads.js';
 import { rubyParts, splitSentences } from '../site/js/engine/tokens.js';
 
 const tokenizer = await getTokenizer();

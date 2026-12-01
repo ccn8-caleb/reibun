@@ -7,6 +7,32 @@ deploy also carries a build id (commit hash), shown next to the version in the a
 **Numbering (from 0.2.0):** every release bumps the patch number (0.2.1, 0.2.2, …,
 0.2.15 is fine). The minor number only moves for a milestone called out on purpose.
 
+## [0.2.12] — 2026-12-01 — Shared Japanese text, app shell and breakdown
+
+Nothing changes on screen. Breakdown's dictionary entries now use the shared Japanese text module, the header, tab bar, Data panel and offline support use the shared app shell, and Breakdown's display, Grammar and Library use the shared breakdown module.
+
+### Changed
+
+- `dict.js` (and the unused `kana.js` and `ime.js`) moved from `site/js/core/` to concatn8-modules 0.1.2's `japanese`
+  module, copied into `site/js/c8/japanese/`.
+- `site/js/c8/config.js` says where the dictionary shards are (`dict.url`, `site/dict/`)
+  and versions them with the build id (`dict.version`).
+- The page shell (`site/js/core/hub.js`: nav, tab bar, ⋯ sheet, Data panel frame,
+  version footer and update notice) now comes from concatn8-modules 0.1.4's `shell`
+  module. The pages, version and credits moved to `shell` in `site/js/c8/config.js`;
+  `hub.js` keeps Reibun's backup, restore and erase blocks and loads the store.
+- `site/sw.js` uses the shared service worker (concatn8-modules 0.1.4's `sw` module, `js/c8/sw/core.js`) and only
+  names Reibun's caches. The tokenizer dictionary keeps its cache, so it isn't downloaded
+  again.
+- The phone tab bar's label for screen readers said "Kanji Nexus"; it now says "Reibun".
+- Breakdown's display (sentence line, skeleton, chips, connection threads, logic chart),
+  the Grammar and Library pages, saved sentences and their styles now come from
+  concatn8-modules 0.1.5's `breakdown` module, shared with Avalon. `site/js/engine/c8.js`
+  registers Reibun's engine with it; `config.breakdown` keeps the library's `ja` and
+  `en` fields, so saved sentences and backups load as before. `engine/discourse.js`,
+  `engine/threads.js` and `core/store.js` are gone, and `css/app.css` keeps only the
+  JLPT level colours and Reibun's own sections.
+
 ## [0.2.11] — 2026-12-01 — Family theme
 
 Reibun now has its own accent colour, sky blue (`#0369a1`), taken from its icon in the app picker: buttons, the active tab, links, focus rings and selections use it. A thin stripe in the icon's gradient runs under the header, and the page background has a faint sky blue tint. Everything else stays the same, and matches the other concatn8 apps.

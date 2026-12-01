@@ -37,9 +37,11 @@ Live at **https://reibun.concatn8.com/** (deployed from `master`).
    sentence. There is no official JLPT grammar list, so levels follow the common
    study lists. `grammar/connectives.js` holds connectives outside the JLPT lists,
    and `grammar/logic.js` tags patterns with their logic function.
-6. **Discourse** (`discourse.js`): `logicFlow()` lists the logic functions a text uses;
-   `paragraphChart()` gives each sentence's opening link and inner links for the chart.
-   `threads.js` lays out the connection-thread lines.
+6. **Display** (shared, `site/js/c8/breakdown/`): the sentence line, connection
+   threads, pattern chips, the paragraph logic chart (`discourse.js`), the Grammar and
+   Library pages and the saved-sentence store come from concatn8-modules' `breakdown`
+   module. `engine/c8.js` registers this engine with it (`useEngine`); import it before
+   anything in `c8/breakdown/`.
 
 ### Sentence bank (Tatoeba)
 

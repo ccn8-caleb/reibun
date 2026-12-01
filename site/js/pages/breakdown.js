@@ -11,13 +11,13 @@ import { icon, hydrateIcons } from '../c8/web-core/icons.js';
 import { escapeHtml as esc, debounce, toHiragana } from '../c8/web-core/util.js';
 import { STORAGE_KEYS } from '../core/constants.js';
 import { BUILD } from '../core/version.js';
-import { lookup } from '../core/dict.js';
+import { lookup } from '../c8/japanese/dict.js';
 import { analyze, onTokenizerState, preloadTokenizer, tokenizerState } from '../engine/tokenizer.js';
 import { KINDS, POS_GROUPS } from '../engine/tokens.js';
 import { CONNECTORS } from '../engine/roles.js';
 import { CLASSES, FORMS, summarize } from '../engine/conjugation.js';
 import { PATTERN_BY_ID, LOGIC_BY_ID } from '../engine/patterns.js';
-import { paragraphChart } from '../engine/discourse.js';
+import { paragraphChart } from '../c8/breakdown/discourse.js';
 import { sentenceLineHtml, skeletonHtml, threadsHtml, drawThreads, focusThreads, logicChartHtml, patternChipsHtml, highlightTokens, rubyHtml, posGroup, roleOf, levelBadge, logicBadge } from './render.js';
 
 const { store } = await initPage('breakdown');
