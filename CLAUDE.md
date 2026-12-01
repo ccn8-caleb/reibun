@@ -1,9 +1,13 @@
 # Reibun — notes for agents
 
 Static, no-build app (vanilla ES modules in `site/`), sister to `../kanji-nexus`.
-`site/js/core/` and `site/css/base.css` were copied from Kanji Nexus: when changing
-shared pieces (hub, prefs, ui, icons, dict, sw.js, stamp-deploy.sh), check whether
-the same change belongs in Kanji Nexus too.
+`site/js/c8/` is a copy of a ccn8-caleb/concatn8-modules release (web-core: util, pwa,
+prefs, ui, icons). **Never edit it here**: change the module there, release it, and copy
+it in with that repository's `tools/vendor.sh site/js/c8`; CI fails on an edited copy
+(`tools/check-copy.sh`). `site/js/c8/config.js` is Reibun's own settings for them.
+The rest of `site/js/core/` and `site/css/base.css` were copied from Kanji Nexus: when
+changing shared pieces (hub, dict, sw.js, stamp-deploy.sh), check whether the same
+change belongs in Kanji Nexus too.
 
 Also follow the AI build rules in the private repository `ccn8-caleb/org-philosophy`
 (`ai-build-rules.md`); its `docs/project-conventions.md` holds the branch, version and
