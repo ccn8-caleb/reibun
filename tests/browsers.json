@@ -1,0 +1,44 @@
+{
+  "site": "site",
+  "pages": [
+    {
+      "path": "index.html",
+      "ready": "#nexus-hub-controls button",
+      "steps": [
+        { "fill": "#bd-text", "text": "雨が降ったので、家にいました。" },
+        { "click": "#bd-run" },
+        { "see": "#bd-output .sentence-line", "timeout": 90000 },
+        { "see": "#bd-output .pattern-chip" },
+        { "click": "[data-set-lang='en']", "only": "desktop" },
+        { "click": "#hub-tab-more", "only": "phone" },
+        { "click": "[data-more='en']", "only": "phone" },
+        { "see": "html[lang='en']" }
+      ]
+    },
+    {
+      "path": "grammar.html",
+      "ready": "#gr-list .gr-card-head",
+      "steps": [{ "see": "#gr-list .gr-card-head", "min": 100 }]
+    },
+    {
+      "path": "drill.html",
+      "ready": "#dr-start",
+      "steps": [
+        { "click": "#dr-start" },
+        { "see": "#dr-question .dr-prompt", "timeout": 90000 }
+      ]
+    },
+    {
+      "path": "highlight.html",
+      "ready": "#hl-samples [data-sample]",
+      "steps": [
+        { "click": "#hl-samples [data-sample]" },
+        { "see": "#hl-passage .tok", "min": 5, "timeout": 90000 }
+      ]
+    },
+    {
+      "path": "library.html",
+      "ready": "#lib-count"
+    }
+  ]
+}
