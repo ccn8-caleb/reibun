@@ -7,9 +7,9 @@ deploy also carries a build id (commit hash), shown next to the version in the a
 **Numbering (from 0.2.0):** every release bumps the patch number (0.2.1, 0.2.2, …,
 0.2.15 is fine). The minor number only moves for a milestone called out on purpose.
 
-## [0.2.12] — 2026-12-01 — Shared Japanese text
+## [0.2.12] — 2026-12-01 — Shared Japanese text and app shell
 
-Nothing changes on screen. Breakdown's dictionary entries now use the shared Japanese text module.
+Nothing changes on screen. Breakdown's dictionary entries now use the shared Japanese text module, and the header, tab bar, Data panel and offline support use the shared app shell.
 
 ### Changed
 
@@ -17,6 +17,14 @@ Nothing changes on screen. Breakdown's dictionary entries now use the shared Jap
   module, copied into `site/js/c8/japanese/`.
 - `site/js/c8/config.js` says where the dictionary shards are (`dict.url`, `site/dict/`)
   and versions them with the build id (`dict.version`).
+- The page shell (`site/js/core/hub.js`: nav, tab bar, ⋯ sheet, Data panel frame,
+  version footer and update notice) now comes from concatn8-modules 0.1.4's `shell`
+  module. The pages, version and credits moved to `shell` in `site/js/c8/config.js`;
+  `hub.js` keeps Reibun's backup, restore and erase blocks and loads the store.
+- `site/sw.js` uses the shared service worker (concatn8-modules 0.1.4's `sw` module, `js/c8/sw/core.js`) and only
+  names Reibun's caches. The tokenizer dictionary keeps its cache, so it isn't downloaded
+  again.
+- The phone tab bar's label for screen readers said "Kanji Nexus"; it now says "Reibun".
 
 ## [0.2.11] — 2026-12-01 — Family theme
 
