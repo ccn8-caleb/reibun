@@ -7,6 +7,10 @@ deploy also carries a build id (commit hash), shown next to the version in the a
 **Numbering (from 0.2.0):** every release bumps the patch number (0.2.1, 0.2.2, …,
 0.2.15 is fine). The minor number only moves for a milestone called out on purpose.
 
+## [0.2.16] — 2026-12-01 — Main features tested offline
+
+Nothing changes on screen. The browser tests' offline check now uses Breakdown, the drill and Highlight once online, then again with the network off, so it checks that the main features work offline and not only that the pages open. Takes concatn8-modules 0.1.9's copy of the tests.
+
 ## [0.2.15] — 2026-12-01 — Deploy after a tested release
 
 Nothing changes on screen. 0.2.14 reached master but didn't deploy: when the browser tests were skipped because development had already passed the same code, GitHub skipped the deploy job too. The deploy job now runs whenever the build succeeds. This release deploys 0.2.14's changes.
